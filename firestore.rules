@@ -64,6 +64,15 @@ service cloud.firestore {
         && data.content is string && data.content.size() <= 10000;
     }
 
+    // GalleryItem entity validation helper
+    function isValidGalleryItem(data) {
+      return data.title is string && data.title.size() <= 200
+        && data.category is string && data.category.size() <= 100
+        && data.description is string && data.description.size() <= 50000
+        && data.imageUrl is string && data.imageUrl.size() <= 3000000
+        && (data.authorName is string || !('authorName' in data));
+    }
+
     match /inquiries/{inquiryId} {
       allow create: if isValidId(inquiryId)
         && isValidInquiry(incoming())
@@ -94,6 +103,12 @@ service cloud.firestore {
     match /articles/{articleId} {
       allow read: if true;
       allow create, update, delete: if isAdmin() && isValidId(articleId) && (request.method == 'delete' || isValidArticle(incoming()));
+    }
+
+    match /gallery/{galleryId} {
+      allow read: if true;
+      allow create: if isValidId(galleryId) && isValidGalleryItem(incoming()) && (incoming().createdAt == request.time || incoming().createdAt is string);
+      allow update, delete: if isAdmin();
     }
   }
 }

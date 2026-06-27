@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { ActiveTab, Case } from './types';
 import Header from './components/Header';
+import AdminLoginModal from './components/AdminLoginModal';
+import InquiryCreateModal from './components/InquiryCreateModal';
 import HeroSlider from './components/HeroSlider';
 import QuickService from './components/QuickService';
 import WhyUs from './components/WhyUs';
 import CasesGrid from './components/CasesGrid';
 import InquiryForm from './components/InquiryForm';
-import ResearchArticles from './components/ResearchArticles';
+import Gallery from './components/Gallery';
+import ExteriorRemodeling from './components/ExteriorRemodeling';
 import Introduction from './components/Introduction';
 import ServicesIntro from './components/ServicesIntro';
 import Footer from './components/Footer';
@@ -39,19 +42,48 @@ import { motion, AnimatePresence } from 'motion/react';
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('home');
   const [user, setUser] = useState<User | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
+  const [isInquiryCreateModalOpen, setIsInquiryCreateModalOpen] = useState(false);
   const [prefilledInquiryInfo, setPrefilledInquiryInfo] = useState<any>(null);
   const [selectedServiceFilter, setSelectedServiceFilter] = useState<string>('');
 
   // Accordion state for common issues section
   const [openIssueIdx, setOpenIssueIdx] = useState<number | null>(null);
 
-  // Monitor auth state
+  // Monitor auth state and check admin privilege
   useEffect(() => {
+    const checkAdminStatus = () => {
+      const localAdmin = localStorage.getItem('localAdmin') === 'true';
+      const googleAdmin = auth.currentUser?.email === 'mr.com1971@gmail.com';
+      setIsAdmin(localAdmin || googleAdmin);
+    };
+
+    checkAdminStatus();
+
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
+      const googleAdmin = currentUser?.email === 'mr.com1971@gmail.com';
+      const localAdmin = localStorage.getItem('localAdmin') === 'true';
+      setIsAdmin(localAdmin || googleAdmin);
     });
+
     return () => unsubscribe();
   }, []);
+
+  const handleAdminLoginSuccess = (type: 'google' | 'password') => {
+    setIsAdmin(true);
+  };
+
+  const handleAdminLogout = async () => {
+    try {
+      localStorage.removeItem('localAdmin');
+      await signOut(auth);
+      setIsAdmin(false);
+    } catch (err) {
+      console.error('Sign-out failed: ', err);
+    }
+  };
 
   const handleSignIn = async () => {
     try {
@@ -71,7 +103,7 @@ export default function App() {
 
   const handlePrefillAndRedirect = (info: any) => {
     setPrefilledInquiryInfo(info);
-    setActiveTab('inquiry');
+    setIsInquiryCreateModalOpen(true);
   };
 
   const handleServiceClickAndFilter = (filter: string) => {
@@ -172,12 +204,15 @@ export default function App() {
   ];
 
   return (
-    <div className="bg-[#0A1222] text-slate-100 min-h-screen font-sans flex flex-col justify-between">
+    <div className="min-h-screen font-sans flex flex-col justify-between text-slate-800">
       {/* Header component */}
       <Header
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         setSelectedServiceFilter={setSelectedServiceFilter}
+        isAdmin={isAdmin}
+        onAdminLoginClick={() => setIsAdminModalOpen(true)}
+        onAdminLogout={handleAdminLogout}
       />
 
       {/* Main content display based on activeTab */}
@@ -197,16 +232,7 @@ export default function App() {
                 onCasesClick={() => setActiveTab('cases')}
               />
 
-              {/* 2. Fast service menu */}
-              <QuickService
-                onFilterClick={handleServiceClickAndFilter}
-                onInquiryClick={() => setActiveTab('inquiry')}
-              />
-
-              {/* 3. Why BuildWorld Section */}
-              <WhyUs />
-
-              {/* 4. Representative construction cases preview */}
+              {/* 4. Representative construction cases preview (Moved right under HeroSlider) */}
               <section className="bg-[#0B1528] py-20 border-b border-slate-900">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                   <div className="text-center mb-12">
@@ -218,6 +244,7 @@ export default function App() {
                   <CasesGrid
                     onQuoteClick={handlePrefillAndRedirect}
                     limit={3}
+                    isAdmin={isAdmin}
                   />
 
                   <div className="text-center mt-12">
@@ -231,6 +258,15 @@ export default function App() {
                   </div>
                 </div>
               </section>
+
+              {/* 2. Fast service menu */}
+              <QuickService
+                onFilterClick={handleServiceClickAndFilter}
+                onInquiryClick={() => setActiveTab('inquiry')}
+              />
+
+              {/* 3. Why BuildWorld Section */}
+              <WhyUs />
 
               {/* 5. Service 안내 (8 categories) */}
               <section className="bg-[#0A1222] py-20 border-b border-slate-950">
@@ -353,53 +389,6 @@ export default function App() {
                 </div>
               </section>
 
-              {/* 8. 정보연구소 최신 글 */}
-              <section className="bg-[#0B1528] py-20 border-b border-slate-900">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                  <div className="text-center mb-12">
-                    <span className="text-xs bg-blue-500/10 text-blue-400 px-3 py-1 rounded-full font-mono">LAB ARTICLES</span>
-                    <h3 className="text-2xl sm:text-3xl font-extrabold text-white mt-4 tracking-tight">정보연구소 학술지식</h3>
-                    <p className="text-slate-400 text-sm mt-1 font-light">공장 관리자가 꼭 알아야 할 고효율 방수 공사, 단열 법 규격, 장마 대비 점검 비법 칼럼입니다.</p>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {INITIAL_ARTICLES.slice(0, 3).map((art) => (
-                      <div
-                        key={art.id}
-                        onClick={() => setActiveTab('info')}
-                        className="bg-slate-900 border border-slate-800/80 rounded-2xl p-6 hover:border-slate-700 transition flex flex-col justify-between cursor-pointer"
-                      >
-                        <div>
-                          <span className="text-[10px] text-amber-400 bg-slate-950 px-2 py-0.5 rounded font-mono font-bold border border-slate-900 inline-block mb-3">
-                            {art.category}
-                          </span>
-                          <h4 className="text-base font-bold text-white line-clamp-2 leading-snug hover:text-amber-400 transition-colors">
-                            {art.title}
-                          </h4>
-                          <p className="text-xs text-slate-400 mt-2.5 line-clamp-3 leading-relaxed font-light">
-                            {art.summary}
-                          </p>
-                        </div>
-                        <div className="text-[10px] text-slate-500 font-mono mt-5 pt-3 border-t border-slate-900 flex justify-between">
-                          <span>{art.createdAt}</span>
-                          <span className="text-amber-400 font-semibold">본문 읽기 →</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="text-center mt-12">
-                    <button
-                      onClick={() => setActiveTab('info')}
-                      className="inline-flex items-center space-x-2 bg-slate-900 hover:bg-slate-800 text-white border border-slate-800 hover:border-slate-700 px-6 py-3.5 rounded-xl text-xs font-semibold transition shadow-md"
-                    >
-                      <span>연구소 기술 기고글 전체보기</span>
-                      <ChevronRight className="w-4 h-4 text-amber-400" />
-                    </button>
-                  </div>
-                </div>
-              </section>
-
               {/* 9. 상담·견적문의 유도 배너 */}
               <section className="bg-gradient-to-r from-blue-900/40 via-[#0A1222] to-indigo-900/20 py-20 border-b border-slate-950 text-center">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
@@ -416,8 +405,8 @@ export default function App() {
                   
                   <div className="pt-4 flex flex-col xs:flex-row gap-4 justify-center">
                     <button
-                      onClick={() => setActiveTab('inquiry')}
-                      className="flex items-center justify-center space-x-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-7 py-4 rounded-xl shadow-lg transition"
+                      onClick={() => setIsInquiryCreateModalOpen(true)}
+                      className="flex items-center justify-center space-x-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-7 py-4 rounded-xl shadow-lg transition cursor-pointer"
                     >
                       <UserCheck className="w-4.5 h-4.5" />
                       <span>현장 사진으로 1차 상담하기</span>
@@ -449,15 +438,26 @@ export default function App() {
               onQuoteClick={handlePrefillAndRedirect}
               selectedFilterFromService={selectedServiceFilter}
               setSelectedFilterFromService={setSelectedServiceFilter}
+              isAdmin={isAdmin}
             />
           )}
 
-          {activeTab === 'info' && <ResearchArticles />}
+          {activeTab === 'gallery' && (
+            <Gallery isAdmin={isAdmin} />
+          )}
+
+          {activeTab === 'remodeling' && (
+            <ExteriorRemodeling 
+              onQuoteClick={() => handlePrefillAndRedirect({
+                buildingType: '공장',
+                workType: '리모델링',
+                description: '공장·창고 외장 리모델링 정밀 방문 실측 및 상세 견적 문의드립니다.'
+              })} 
+            />
+          )}
 
           {activeTab === 'inquiry' && (
-            <InquiryForm
-              prefilledInfo={prefilledInquiryInfo}
-            />
+            <InquiryForm isAdmin={isAdmin} />
           )}
         </AnimatePresence>
       </main>
@@ -480,9 +480,9 @@ export default function App() {
         <button
           onClick={() => {
             setPrefilledInquiryInfo(null);
-            setActiveTab('inquiry');
+            setIsInquiryCreateModalOpen(true);
           }}
-          className="flex items-center justify-center w-12 h-12 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-full shadow-2xl hover:scale-105 transition"
+          className="flex items-center justify-center w-12 h-12 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-full shadow-2xl hover:scale-105 transition cursor-pointer"
           title="견적 문의 접수"
         >
           <FileSpreadsheet className="w-5 h-5" />
@@ -497,6 +497,22 @@ export default function App() {
           <Grid className="w-5 h-5" />
         </button>
       </div>
+
+      <AdminLoginModal
+        isOpen={isAdminModalOpen}
+        onClose={() => setIsAdminModalOpen(false)}
+        onLoginSuccess={handleAdminLoginSuccess}
+      />
+
+      <InquiryCreateModal
+        isOpen={isInquiryCreateModalOpen}
+        onClose={() => setIsInquiryCreateModalOpen(false)}
+        prefilledInfo={prefilledInquiryInfo}
+        onSuccess={() => {
+          setActiveTab('inquiry');
+          setPrefilledInquiryInfo(null);
+        }}
+      />
     </div>
   );
 }

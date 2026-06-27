@@ -18,6 +18,7 @@ export interface Inquiry {
   consent: boolean;
   status: 'submitted' | 'reviewing' | 'completed';
   createdAt: any; // Timestamp or date string
+  pinCode?: string; // 4-digit password for non-authenticated viewing
 }
 
 export interface CaseBlock {
@@ -52,4 +53,4 @@ export interface Article {
   createdAt: any;
 }
 
-export type ActiveTab = 'home' | 'intro' | 'services' | 'cases' | 'info' | 'inquiry';
+export type ActiveTab = 'home' | 'intro' | 'services' | 'cases' | 'gallery' | 'remodeling' | 'inquiry';

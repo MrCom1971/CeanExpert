@@ -1,6 +1,7 @@
 import React from 'react';
 import { Landmark, Eye, CheckSquare, Settings, Award, MapPin, Sparkles, BookOpen } from 'lucide-react';
 import { motion } from 'motion/react';
+import { images } from '../assets/images';
 
 export default function Introduction() {
   const points = [
@@ -37,34 +38,34 @@ export default function Introduction() {
   ];
 
   return (
-    <section className="bg-[#0B1528] py-20 text-slate-200 border-b border-slate-950">
+    <section className="py-20 text-slate-800 border-b border-slate-200 bg-white/40 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Intro Top banner */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
           <div>
-            <span className="text-xs bg-amber-500/10 text-amber-400 border border-amber-500/20 px-3 py-1 rounded-full font-mono">
+            <span className="text-xs bg-amber-500/10 text-amber-700 border border-amber-500/20 px-3 py-1 rounded-full font-bold font-mono">
               BRAND PHILOSOPHY
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-4 tracking-tight leading-snug">
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-4 tracking-tight leading-snug">
               공장·창고 지붕외장만 연구하고 시공하는 <br />
-              <span className="text-amber-400">빌드월드 전문 연구소</span>입니다.
+              <span className="text-amber-600">빌드월드 전문 연구소</span>입니다.
             </h2>
-            <p className="text-sm text-slate-400 mt-4 leading-relaxed font-light">
+            <p className="text-sm text-slate-600 mt-4 leading-relaxed font-light">
               우리는 집을 고치는 인테리어 업자가 아닙니다. 대한민국의 수출과 제조업을 떠받치는 안산 반월, 시흥 시화, 화성 바이오밸리 등 거대한 산업 단지 안의 수많은 공장과 창고를 지탱하는 든든한 보호막을 설치하고 지키는 건축 엔지니어링 브랜드입니다.
             </p>
-            <p className="text-sm text-slate-400 mt-4 leading-relaxed font-light">
+            <p className="text-sm text-slate-600 mt-4 leading-relaxed font-light">
               기후 위기로 매년 극단화되는 집중호우, 강풍, 겨울철 이례적 적설 하중 앞에서 귀사의 귀중한 설비와 자산이 한 방울의 누수로도 훼손되지 않도록 정밀한 계측 데이터와 시공 장벽을 세우겠습니다.
             </p>
           </div>
           
-          <div className="relative rounded-2xl overflow-hidden border border-slate-800 shadow-2xl group aspect-[4/3]">
+          <div className="relative rounded-2xl overflow-hidden border border-slate-200 shadow-xl group aspect-[4/3]">
             <img
-              src="/src/assets/images/factory_panorama_1782569084411.jpg"
+              src={images.factoryPanorama}
               alt="Buildworld factory research banner"
               className="w-full h-full object-cover group-hover:scale-102 transition duration-500"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent flex items-end p-6">
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent flex items-end p-6">
               <div className="space-y-1">
                 <span className="text-[10px] text-amber-400 font-mono tracking-widest font-bold">RESEARCH INSTITUTE</span>
                 <p className="text-xs text-white font-semibold">경기 안산·시흥·화성 및 남동공단 지붕 외장 전문 파트너</p>
@@ -74,9 +75,9 @@ export default function Introduction() {
         </div>
 
         {/* Six pillars block */}
-        <div className="border-t border-slate-900 pt-16">
+        <div className="border-t border-slate-200 pt-16">
           <div className="text-center mb-12">
-            <h3 className="text-xl font-bold text-white tracking-tight">빌드월드 연구소의 6가지 운영 원칙</h3>
+            <h3 className="text-xl font-bold text-slate-900 tracking-tight">빌드월드 연구소의 6가지 운영 원칙</h3>
             <p className="text-slate-500 text-xs mt-1">우리가 매일 현장에서 약속하고 지키는 전문성의 이정표입니다.</p>
           </div>
 
@@ -84,14 +85,14 @@ export default function Introduction() {
             {points.map((pt, idx) => {
               const Icon = pt.icon;
               return (
-                <div key={idx} className="bg-slate-900/40 border border-slate-800/60 rounded-2xl p-6 sm:p-8 space-y-4 hover:border-slate-800 transition">
+                <div key={idx} className="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 space-y-4 hover:border-slate-300 hover:shadow-md shadow-sm transition-all">
                   <div className="flex items-center space-x-3.5">
-                    <div className="bg-slate-950 border border-slate-800 text-amber-400 p-2.5 rounded-lg">
+                    <div className="bg-slate-50 border border-slate-200 text-amber-600 p-2.5 rounded-lg shadow-sm">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <h4 className="text-base font-bold text-slate-100">{pt.title}</h4>
+                    <h4 className="text-base font-bold text-slate-800">{pt.title}</h4>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed font-light">
+                  <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-light">
                     {pt.desc}
                   </p>
                 </div>

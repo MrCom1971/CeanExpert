@@ -1,18 +1,24 @@
 import { Case, Article } from '../types';
+import { images } from '../assets/images';
 
 export const HERO_SLIDES = [
   {
-    image: '/src/assets/images/factory_panorama_1782569084411.jpg',
+    image: images.factoryPanorama,
     title: '공장·창고 지붕외장 문제,\n정확한 진단에서 시작합니다.',
     subtitle: '지붕누수, 빗물받이, 외벽판넬, 덧방공사까지\n현장 기준으로 살펴보고 제안합니다.'
   },
   {
-    image: '/src/assets/images/roof_inspection_1782569096954.jpg',
+    image: images.roofInspection,
     title: '보이는 물자국만 보지 않습니다.\n원인 위치부터 다르게 봅니다.',
     subtitle: '부분 보수, 덧방, 교체 여부는\n현장 상태에 따라 달라질 수 있습니다.'
   },
   {
-    image: '/src/assets/images/reconstructed_roof_1782569112298.jpg',
+    image: images.claddingRenovation,
+    title: '공장·창고 외장 리모델링,\n고품격 미관과 성능을 더합니다.',
+    subtitle: '노후 판넬 코킹 작업부터 고강도 외장 메탈패널 공사까지\n완벽한 단열 향상과 기밀 누수 차단 솔루션.'
+  },
+  {
+    image: images.reconstructedRoof,
     title: '시공은 결과로 보여드립니다.\n사례로 확인하고 상담하세요.',
     subtitle: '실제 시공사례와 상세 설명으로\n맡기기 전 비교해볼 수 있습니다.'
   }
@@ -28,7 +34,7 @@ export const INITIAL_CASES: Case[] = [
     status: '누수',
     description: '공장 지붕 볼트 캡 노후화와 이음새 실링 균열로 인한 누수 발생. 부식된 파스너를 교체하고 고내후성 우레탄 실란트와 메쉬 테이프로 3중 보강 시공하여 누수 문제를 전면 해결했습니다.',
     tags: ['#공장지붕누수', '#화성공장공사', '#후레싱보강', '#누수보수'],
-    imageUrl: '/src/assets/images/roof_leakage_repair_1782569128508.jpg',
+    imageUrl: images.roofLeakageRepair,
     createdAt: '2026-05-15'
   },
   {
@@ -40,7 +46,7 @@ export const INITIAL_CASES: Case[] = [
     status: '물고임',
     description: '오래된 아연강판 빗물받이의 부식과 구배 불량으로 인해 장마철 역류가 일어나는 상태. 대용량 SUS304 스테인리스 물받이로 교체하고 드레인을 확장 신설하여 집중호우에도 완벽한 배수가 가능하도록 조치했습니다.',
     tags: ['#빗물받이보수', '#드레인보수', '#물받이교체', '#안산공장지붕'],
-    imageUrl: '/src/assets/images/gutter_replacement_1782569148800.jpg',
+    imageUrl: images.gutterReplacement,
     createdAt: '2026-06-02'
   },
   {
@@ -52,7 +58,7 @@ export const INITIAL_CASES: Case[] = [
     status: '노후',
     description: '외벽 샌드위치 판넬의 변색과 이음새 메지 탈락으로 내부 단열 저하와 습기 유입 발생. 실리콘 전체 코킹을 재시공하고 코너 마감 후레싱 보강 작업을 통해 기밀성과 단열성을 회복하고 외관을 신축급으로 리모델링했습니다.',
     tags: ['#외벽판넬보수', '#외벽리모델링', '#시흥창고보수', '#판넬누수'],
-    imageUrl: '/src/assets/images/cladding_renovation_1782569164220.jpg',
+    imageUrl: images.claddingRenovation,
     createdAt: '2026-06-12'
   },
   {
@@ -64,7 +70,7 @@ export const INITIAL_CASES: Case[] = [
     status: '부식',
     description: '지붕 철판 노후화로 녹이 슬고 부식이 심해 우천 시 지속적인 천장 물자국이 우려되나 내부 가동 설비 중단이 불가한 현장. 기존 지붕을 철거하지 않고 고품질 칼라강판을 덧씌우는 덧방 시공을 통해 조업 중단 없이 완벽 차단했습니다.',
     tags: ['#지붕강판덧방', '#파주공장보수', '#창고지붕보수', '#공장유지보수'],
-    imageUrl: '/src/assets/images/metal_roof_overlay_1782569180031.jpg',
+    imageUrl: images.metalRoofOverlay,
     createdAt: '2026-06-20'
   },
   {
@@ -76,7 +82,7 @@ export const INITIAL_CASES: Case[] = [
     status: '변형',
     description: '태풍으로 인해 일부 지붕 판넬이 바람에 꺾이고 빗물받이가 탈락된 긴급 복구 현장. 손상된 칼라강판을 부분 정밀 교체하고 고정 볼트를 조강 볼트로 인장 보강하여 구조적 내풍 성능을 비약적으로 개선했습니다.',
     tags: ['#창고지붕보수', '#판넬누수', '#후레싱보강', '#공장유지보수'],
-    imageUrl: '/src/assets/images/roof_leakage_repair_1782569128508.jpg',
+    imageUrl: images.roofLeakageRepair,
     createdAt: '2026-06-22'
   },
   {
@@ -88,7 +94,7 @@ export const INITIAL_CASES: Case[] = [
     status: '누수',
     description: '외벽 줄눈 부위 우레탄 실란트 노후화로 미세 크랙이 생겨 강풍을 동반한 비가 올 때마다 복도 및 내부 사무실 누수 발생. 비계를 설치하여 고소작업으로 기존 실란트를 올스크래핑 제거 후 친환경 고신율 실란트로 틈새를 정밀 밀봉했습니다.',
     tags: ['#외벽판넬보수', '#판넬누수', '#공장유지보수', '#후레싱보강'],
-    imageUrl: '/src/assets/images/cladding_renovation_1782569164220.jpg',
+    imageUrl: images.claddingRenovation,
     createdAt: '2026-06-25'
   }
 ];

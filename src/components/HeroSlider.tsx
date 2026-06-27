@@ -52,9 +52,9 @@ export default function HeroSlider({ onQuoteClick, onCasesClick }: HeroSliderPro
               style={{ backgroundImage: `url(${HERO_SLIDES[current].image})` }}
               className="w-full h-full bg-cover bg-center"
             />
-            {/* Overlay Gradient (Deep Blue & Dark Charcoal for high visual quality) */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#070F1E]/95 via-[#0A1527]/75 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0E1B2F] via-transparent to-transparent opacity-90" />
+            {/* Overlay Gradient (Softened so the background image is much more visible and brighter) */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#070F1E]/40 via-[#0A1527]/15 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0E1B2F]/30 via-transparent to-transparent opacity-50" />
           </motion.div>
         </AnimatePresence>
       </div>
@@ -95,17 +95,34 @@ export default function HeroSlider({ onQuoteClick, onCasesClick }: HeroSliderPro
               <div className="flex flex-col sm:flex-row gap-4">
                 <button
                   onClick={onQuoteClick}
-                  className="flex items-center justify-center space-x-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-3.5 rounded-lg shadow-lg shadow-amber-500/20 hover:shadow-amber-500/30 transition-all duration-300 text-sm"
+                  className="flex items-center justify-center space-x-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-3.5 rounded-lg shadow-lg shadow-amber-500/20 hover:shadow-amber-500/30 transition-all duration-300 text-sm cursor-pointer"
                 >
                   <FileText className="w-5 h-5" />
                   <span>간편 상담·견적 신청하기</span>
                 </button>
                 <button
                   onClick={onCasesClick}
-                  className="flex items-center justify-center space-x-2 bg-slate-800/80 hover:bg-slate-700 text-white border border-slate-700 px-6 py-3.5 rounded-lg hover:border-slate-500 transition-all duration-300 text-sm"
+                  className="flex items-center justify-center space-x-2 bg-slate-800/80 hover:bg-slate-700 text-white border border-slate-700 px-6 py-3.5 rounded-lg hover:border-slate-500 transition-all duration-300 text-sm cursor-pointer"
                 >
                   <span>대표 시공사례 확인하기</span>
                 </button>
+              </div>
+
+              {/* Consultation Phone Number Below Buttons */}
+              <div className="mt-6 flex items-center gap-3 bg-slate-950/40 border border-slate-800/40 backdrop-blur-md px-4 py-3 rounded-xl max-w-sm">
+                <div className="bg-amber-500/15 p-2 rounded-lg border border-amber-500/30 text-amber-400">
+                  <PhoneCall className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">신속 도면 분석 및 무료 지붕 견적 상담</span>
+                  <a 
+                    href="tel:070-5222-7774" 
+                    className="text-base sm:text-lg font-extrabold tracking-wider font-mono text-white hover:text-amber-400 transition-colors flex items-center gap-2 mt-0.5"
+                  >
+                    070-5222-7774
+                    <span className="text-[9px] bg-blue-600/30 border border-blue-500/30 text-blue-300 px-2 py-0.5 rounded-full font-bold">즉시 전화걸기</span>
+                  </a>
+                </div>
               </div>
             </motion.div>
           </AnimatePresence>

@@ -43,18 +43,18 @@ export default function WhyUs() {
   ];
 
   return (
-    <section className="bg-[#0A111E] py-20 border-b border-slate-900">
+    <section className="py-20 border-b border-slate-200 bg-white/60 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs bg-amber-500/10 text-amber-400 px-3 py-1 rounded-full border border-amber-500/20 font-mono">
+          <span className="text-xs bg-amber-500/10 text-amber-700 px-3 py-1 rounded-full border border-amber-500/20 font-bold font-mono">
             RESEARCH BRAND & ENGINEERING CONTRACTOR
           </span>
-          <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-4">
+          <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-4">
             왜 빌드월드 공장·창고 지붕외장연구소인가?
           </h3>
-          <p className="text-slate-400 text-sm sm:text-base mt-2 font-light">
+          <p className="text-slate-500 text-sm sm:text-base mt-2 font-light">
             단순히 땜질 처방을 하는 시공업자가 아닌, 공학적 기준을 세워 현장에 부합하는 맞춤형 마감 엔지니어링을 설계합니다.
           </p>
         </div>
@@ -68,17 +68,17 @@ export default function WhyUs() {
                 key={index}
                 whileHover={{ y: -5 }}
                 transition={{ duration: 0.2 }}
-                className={`p-8 rounded-xl border border-slate-800/80 bg-gradient-to-br ${card.color} flex flex-col justify-between space-y-6 hover:border-slate-700 transition-all`}
+                className="p-8 rounded-xl border border-slate-200/80 bg-white shadow-sm flex flex-col justify-between space-y-6 hover:border-slate-300 hover:shadow-md transition-all"
               >
                 <div>
-                  <div className="w-12 h-12 bg-slate-900 flex items-center justify-center rounded-lg border border-slate-700 text-amber-400 mb-6">
+                  <div className="w-12 h-12 bg-slate-50 flex items-center justify-center rounded-lg border border-slate-200 text-amber-600 mb-6 shadow-sm">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h4 className="text-lg font-bold text-slate-100 mb-3">{card.title}</h4>
-                  <p className="text-sm text-slate-400 leading-relaxed font-light">{card.desc}</p>
+                  <h4 className="text-lg font-bold text-slate-800 mb-3">{card.title}</h4>
+                  <p className="text-sm text-slate-500 leading-relaxed font-light">{card.desc}</p>
                 </div>
-                <div className="flex items-center text-xs text-amber-400/80 font-semibold font-mono space-x-1.5">
-                  <CheckCircle className="w-3.5 h-3.5" />
+                <div className="flex items-center text-xs text-amber-600 font-semibold font-mono space-x-1.5">
+                  <CheckCircle className="w-3.5 h-3.5 text-amber-500" />
                   <span>BUILDWORLD VERIFIED</span>
                 </div>
               </motion.div>

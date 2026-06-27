@@ -1,17 +1,16 @@
 import React from 'react';
 import { Landmark, Mail, Phone, MapPin, ShieldCheck, Clock } from 'lucide-react';
+import Logo from './Logo';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#080F1B] border-t border-slate-900 text-slate-400 py-16 text-xs leading-relaxed">
+    <footer className="bg-slate-900 border-t border-slate-800 text-slate-400 py-16 text-xs leading-relaxed">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-10">
         
         {/* Brand Information Section */}
         <div className="md:col-span-5 space-y-4">
           <div className="flex items-center space-x-2.5 text-white">
-            <div className="bg-amber-500 text-slate-950 p-1.5 rounded font-bold">
-              <Landmark className="w-5 h-5" />
-            </div>
+            <Logo className="w-8 h-8 rounded-lg" />
             <h4 className="text-sm font-bold tracking-tight">빌드월드 공장·창고 지붕외장연구소</h4>
           </div>
           <p className="text-[11px] text-slate-500 font-light leading-relaxed max-w-sm">
@@ -65,7 +64,7 @@ export default function Footer() {
       </div>
 
       {/* Footer Legal Terms bottom bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-900 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] text-slate-600">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] text-slate-500">
         <div className="flex space-x-4">
           <a href="#privacy" onClick={(e) => { e.preventDefault(); alert('개인정보처리방침: 당사는 상담 및 현장 실사 업무를 위해 최소한의 성함, 연락처, 주소지를 수집하며 해당 상담이 완료된 후에는 목적 달성에 따라 즉시 파기합니다.'); }} className="hover:text-amber-400 transition font-bold text-slate-500">개인정보처리방침</a>
           <span>|</span>

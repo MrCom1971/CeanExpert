@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Case, ActiveTab, CaseBlock } from '../types';
 import { INITIAL_CASES } from '../data/mockData';
+import { images } from '../assets/images';
 import { db, auth, OperationType, handleFirestoreError } from '../firebase';
-import { collection, addDoc, getDocs, query, orderBy, serverTimestamp } from 'firebase/firestore';
+import { collection, addDoc, getDocs, query, orderBy, serverTimestamp, deleteDoc, doc } from 'firebase/firestore';
 import { 
   Search, Plus, Filter, Tag, Hash, RefreshCw, X, Building, MapPin, Eye, 
   CheckCircle, ArrowRight, Upload, FileText, Edit3, Trash2, BookOpen, Sparkles, Image as ImageIcon,
@@ -268,13 +269,15 @@ interface CasesGridProps {
   selectedFilterFromService?: string;
   setSelectedFilterFromService?: (filter: string) => void;
   limit?: number; // For preview mode on home page
+  isAdmin?: boolean;
 }
 
 export default function CasesGrid({
   onQuoteClick,
   selectedFilterFromService,
   setSelectedFilterFromService,
-  limit
+  limit,
+  isAdmin = false
 }: CasesGridProps) {
   // States
   const [cases, setCases] = useState<Case[]>([]);
@@ -296,7 +299,7 @@ export default function CasesGrid({
   const [newStatus, setNewStatus] = useState('누수');
   const [newDescription, setNewDescription] = useState('');
   const [newTagsString, setNewTagsString] = useState('#공장지붕누수');
-  const [newImageUrl, setNewImageUrl] = useState('/src/assets/images/roof_leakage_repair_1782569128508.jpg');
+  const [newImageUrl, setNewImageUrl] = useState(images.roofLeakageRepair);
   
   // SEO & List Sorting states
   const [focusKeyword, setFocusKeyword] = useState('지붕누수');
@@ -447,41 +450,41 @@ export default function CasesGrid({
     if (templateType === 'empty') {
       setNewDescription('');
       setBlogBlocks([{ id: 'block-empty-1', type: 'text', content: '' }]);
-      setNewImageUrl('/src/assets/images/roof_leakage_repair_1782569128508.jpg');
+      setNewImageUrl(images.roofLeakageRepair);
       setImageFileName('');
     } else if (templateType === 'basic') {
       setNewDescription(BLOG_TEMPLATES.basic);
       setBlogBlocks([
         { id: 'block-basic-1', type: 'text', content: `## 1. 현장 개요 및 결함 진단\n- **현장 위치**: 안산 시화공단 내 제조 공장\n- **하자 증상**: 공장 지붕 강판 이음새 부식으로 인한 집중 강우 시 내부 천장 물고임 및 기계 오염 발생.` },
-        { id: 'block-basic-2', type: 'image', content: '/src/assets/images/roof_leakage_repair_1782569128508.jpg', isRepresentative: true },
+        { id: 'block-basic-2', type: 'image', content: images.roofLeakageRepair, isRepresentative: true },
         { id: 'block-basic-3', type: 'text', content: `## 2. 정밀 기술 분석\n- **원인 분석**: 노후화된 볼트 캡 산화 및 이음부 틈새 발생. 기온 변화에 따른 금속 수축 팽창으로 코킹 마감 균열 확인.\n- **연구소 진단**: 전체 교체 대비 가용 예산을 1/3로 절감하기 위해 칼라강판 루프온루프 덧방 공법 및 특수 이음매 보강 제안.` },
-        { id: 'block-basic-4', type: 'image', content: '/src/assets/images/metal_roof_overlay_1782569180031.jpg', isRepresentative: false },
+        { id: 'block-basic-4', type: 'image', content: images.metalRoofOverlay, isRepresentative: false },
         { id: 'block-basic-5', type: 'text', content: `## 3. 맞춤형 시공 과정\n1. **고압 세척 및 표면 정리**: 지붕 노후 부식 슬러지 완전 제거.\n2. **이음매 실란트 충진**: 특수 우레탄 코킹 및 기밀 테이프 부착.\n3. **지붕 강판 덧방**: 고내식성 칼라 강판 덧씌우기 작업 및 빗물받이 대용량 배수 드레인 신설.\n\n## 4. 최종 결과 및 마감 이력 보존\n- **시공 결과**: 폭우 테스트 검증 완료, 누수율 0% 달성.\n- **보증 계획**: 연구소 기술 마감 보증서 발행 및 5년 무상 사후 관리 보존 조치 완료.` }
       ]);
-      setNewImageUrl('/src/assets/images/roof_leakage_repair_1782569128508.jpg');
+      setNewImageUrl(images.roofLeakageRepair);
       setImageFileName('지붕 누수 수리 기본 프리셋');
     } else if (templateType === 'academic') {
       setNewDescription(BLOG_TEMPLATES.academic);
       setBlogBlocks([
         { id: 'block-acad-1', type: 'text', content: `## ■ 지붕 공학 기술 논고: 누수 모니터링 및 방수 설계안\n\n### 1. 서론 (대상 건물 검토)\n- 본 보고서는 대형 창고시설의 지붕 노후에 따른 접합 기술 및 이음부 마감 공법의 구조적 무결성을 평가하고, 이에 적합한 맞춤 보수 솔루션을 수록합니다.` },
-        { id: 'block-acad-2', type: 'image', content: '/src/assets/images/cladding_renovation_1782569164220.jpg', isRepresentative: true },
+        { id: 'block-acad-2', type: 'image', content: images.claddingRenovation, isRepresentative: true },
         { id: 'block-acad-3', type: 'text', content: `### 2. 구배 설계 및 배수 하중 산정\n- **배수 한계**: 기존 빗물받이 규격이 일 강우량 200mm 수준의 첨두 유출량을 충분히 소화하지 못해 수위 역류 현상 유발.\n- **공학적 개량**: 선홈통 드레인 지름을 Ø100에서 Ø150로 증설 개량하고 수위 역류 방지용 드레인을 신설함.` },
-        { id: 'block-acad-4', type: 'image', content: '/src/assets/images/gutter_replacement_1782569148800.jpg', isRepresentative: false },
+        { id: 'block-acad-4', type: 'image', content: images.gutterReplacement, isRepresentative: false },
         { id: 'block-acad-5', type: 'text', content: `### 3. 특수 시공 자재 및 절차\n- **방습 자재**: 내화성 및 신장률이 우수한 하이클래스 TPO 시트 마감 적용.\n- **밀폐 기밀**: 볼트 고정용 기밀 와셔 및 내열 고탄성 실리콘 충진을 병행하여 수축 팽창 피로 저항력 극대화.\n\n### 4. 품질 검수 및 학술 평가\n- 열화상 카메라 및 기압식 기밀 탐지를 통한 검수 결과, 하자 발생 확률을 제로에 수렴시킴. 5개년 하자 보증 이력 카드 발급.` }
       ]);
-      setNewImageUrl('/src/assets/images/cladding_renovation_1782569164220.jpg');
+      setNewImageUrl(images.claddingRenovation);
       setImageFileName('외벽 시공 기본 프리셋');
     } else if (templateType === 'troubleshooting') {
       setNewDescription(BLOG_TEMPLATES.troubleshooting);
       setBlogBlocks([
         { id: 'block-tr-1', type: 'text', content: `## 🚨 긴급 문제 해결: 창고 선홈통 물넘침 및 판넬 접합부 누수\n\n### 1. 긴급 접수 상황\n- **결함 내용**: 창고동 외벽 판넬 틈새와 물받이 선홈통 이음부에서 기습적인 비가 올 때마다 분출 누수 발생.` },
-        { id: 'block-tr-2', type: 'image', content: '/src/assets/images/gutter_replacement_1782569148800.jpg', isRepresentative: true },
+        { id: 'block-tr-2', type: 'image', content: images.gutterReplacement, isRepresentative: true },
         { id: 'block-tr-3', type: 'text', content: `### 2. 현장 급습 원인 조사\n- 낙엽 및 공장 먼지 고형물로 인한 드레인 홈통 입구 폐쇄.\n- 지붕의 물길 구배 편차로 일부 영역에 5cm 깊이의 물고임 현상(Ponding) 만성화.` },
         { id: 'block-tr-4', type: 'text', content: `### 3. 가용 시나리오 처방\n1. **홈통 고압 석션 클리닝**: 배수로 적체 낙엽 및 이물질 즉시 완화.\n2. **외벽 판넬 코킹 코팅**: 열화된 기존 실란트 스크래핑 후 고신율 코킹 마감.\n3. **구배 보완판 설치**: 물고임 구역 물흐름 유도 아연판 보강.` },
-        { id: 'block-tr-5', type: 'image', content: '/src/assets/images/roof_leakage_repair_1782569128508.jpg', isRepresentative: false },
+        { id: 'block-tr-5', type: 'image', content: images.roofLeakageRepair, isRepresentative: false },
         { id: 'block-tr-6', type: 'text', content: `### 4. 시공 완료 결과 및 재발 방지책\n- 기습 폭우 및 수압 부하 테스트 정상 완료. \n- 연 2회 정기 처마 물받이 배수로 무상 세척 서비스 계약 안내.` }
       ]);
-      setNewImageUrl('/src/assets/images/gutter_replacement_1782569148800.jpg');
+      setNewImageUrl(images.gutterReplacement);
       setImageFileName('빗물받이 설치 기본 프리셋');
     }
   };
@@ -515,7 +518,7 @@ export default function CasesGrid({
           setNewImageUrl(firstImg.content);
           setImageFileName('본문 지정 이미지');
         } else {
-          setNewImageUrl('/src/assets/images/roof_leakage_repair_1782569128508.jpg');
+          setNewImageUrl(images.roofLeakageRepair);
           setImageFileName('');
         }
       }
@@ -601,7 +604,7 @@ export default function CasesGrid({
           status: data.status,
           description: data.description,
           tags: Array.isArray(data.tags) ? data.tags : [],
-          imageUrl: data.imageUrl || '/src/assets/images/roof_leakage_repair_1782569128508.jpg',
+          imageUrl: data.imageUrl || images.roofLeakageRepair,
           createdAt: dateVal,
           blocks: Array.isArray(data.blocks) ? data.blocks : [],
           authorId: data.authorId || '',
@@ -626,6 +629,19 @@ export default function CasesGrid({
       setCases(sortedFallback);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleDeleteCase = async (caseId: string, title: string) => {
+    if (!window.confirm(`정말로 이 시공사례를 삭제하시겠습니까?\n제목: ${title}`)) {
+      return;
+    }
+    const path = 'cases';
+    try {
+      await deleteDoc(doc(db, path, caseId));
+      loadCases();
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, `${path}/${caseId}`);
     }
   };
 
@@ -860,13 +876,15 @@ export default function CasesGrid({
               <span>필터 초기화</span>
             </button>
             
-            <button
-              onClick={() => setShowAddForm(!showAddForm)}
-              className="flex items-center space-x-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 px-4 py-2.5 rounded-lg text-xs font-bold transition shadow-lg shadow-amber-500/10"
-            >
-              <Plus className="w-4 h-4" />
-              <span>시공사례 신규등록 (블로그/이미지 지원)</span>
-            </button>
+            {isAdmin && (
+              <button
+                onClick={() => setShowAddForm(!showAddForm)}
+                className="flex items-center space-x-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 px-4 py-2.5 rounded-lg text-xs font-bold transition shadow-lg shadow-amber-500/10"
+              >
+                <Plus className="w-4 h-4" />
+                <span>시공사례 신규등록 (블로그/이미지 지원)</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -1051,53 +1069,53 @@ export default function CasesGrid({
                         <button
                           type="button"
                           onClick={() => {
-                            setNewImageUrl('/src/assets/images/roof_leakage_repair_1782569128508.jpg');
+                            setNewImageUrl(images.roofLeakageRepair);
                             setImageFileName('지붕 누수 수리 기본 프리셋');
                           }}
                           className={`border rounded-lg overflow-hidden p-1 bg-slate-950/80 transition ${
-                            newImageUrl === '/src/assets/images/roof_leakage_repair_1782569128508.jpg' ? 'border-amber-500 scale-[1.03]' : 'border-slate-800 hover:border-slate-700'
+                            newImageUrl === images.roofLeakageRepair ? 'border-amber-500 scale-[1.03]' : 'border-slate-800 hover:border-slate-700'
                           }`}
                         >
-                          <img src="/src/assets/images/roof_leakage_repair_1782569128508.jpg" alt="Preset 1" className="w-full h-10 object-cover rounded" />
+                          <img src={images.roofLeakageRepair} alt="Preset 1" className="w-full h-10 object-cover rounded" />
                           <span className="text-[9px] text-slate-400 block mt-1 text-center truncate">지붕 누수 수리</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => {
-                            setNewImageUrl('/src/assets/images/gutter_replacement_1782569148800.jpg');
+                            setNewImageUrl(images.gutterReplacement);
                             setImageFileName('빗물받이 설치 기본 프리셋');
                           }}
                           className={`border rounded-lg overflow-hidden p-1 bg-slate-950/80 transition ${
-                            newImageUrl === '/src/assets/images/gutter_replacement_1782569148800.jpg' ? 'border-amber-500 scale-[1.03]' : 'border-slate-800 hover:border-slate-700'
+                            newImageUrl === images.gutterReplacement ? 'border-amber-500 scale-[1.03]' : 'border-slate-800 hover:border-slate-700'
                           }`}
                         >
-                          <img src="/src/assets/images/gutter_replacement_1782569148800.jpg" alt="Preset 2" className="w-full h-10 object-cover rounded" />
+                          <img src={images.gutterReplacement} alt="Preset 2" className="w-full h-10 object-cover rounded" />
                           <span className="text-[9px] text-slate-400 block mt-1 text-center truncate">빗물받이 교체</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => {
-                            setNewImageUrl('/src/assets/images/cladding_renovation_1782569164220.jpg');
+                            setNewImageUrl(images.claddingRenovation);
                             setImageFileName('외벽 판넬 시공 기본 프리셋');
                           }}
                           className={`border rounded-lg overflow-hidden p-1 bg-slate-950/80 transition ${
-                            newImageUrl === '/src/assets/images/cladding_renovation_1782569164220.jpg' ? 'border-amber-500 scale-[1.03]' : 'border-slate-800 hover:border-slate-700'
+                            newImageUrl === images.claddingRenovation ? 'border-amber-500 scale-[1.03]' : 'border-slate-800 hover:border-slate-700'
                           }`}
                         >
-                          <img src="/src/assets/images/cladding_renovation_1782569164220.jpg" alt="Preset 3" className="w-full h-10 object-cover rounded" />
+                          <img src={images.claddingRenovation} alt="Preset 3" className="w-full h-10 object-cover rounded" />
                           <span className="text-[9px] text-slate-400 block mt-1 text-center truncate">외벽 시공</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => {
-                            setNewImageUrl('/src/assets/images/metal_roof_overlay_1782569180031.jpg');
+                            setNewImageUrl(images.metalRoofOverlay);
                             setImageFileName('루프온루프 덧방 기본 프리셋');
                           }}
                           className={`border rounded-lg overflow-hidden p-1 bg-slate-950/80 transition ${
-                            newImageUrl === '/src/assets/images/metal_roof_overlay_1782569180031.jpg' ? 'border-amber-500 scale-[1.03]' : 'border-slate-800 hover:border-slate-700'
+                            newImageUrl === images.metalRoofOverlay ? 'border-amber-500 scale-[1.03]' : 'border-slate-800 hover:border-slate-700'
                           }`}
                         >
-                          <img src="/src/assets/images/metal_roof_overlay_1782569180031.jpg" alt="Preset 4" className="w-full h-10 object-cover rounded" />
+                          <img src={images.metalRoofOverlay} alt="Preset 4" className="w-full h-10 object-cover rounded" />
                           <span className="text-[9px] text-slate-400 block mt-1 text-center truncate">덧방 루프온루프</span>
                         </button>
                       </div>
@@ -1787,22 +1805,38 @@ export default function CasesGrid({
 
                       {/* Tags row */}
                       <div className="mt-6 pt-4 border-t border-slate-800/80">
-                        <div className="flex flex-wrap gap-1">
-                          {c.tags.map((tag) => (
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex flex-wrap gap-1">
+                            {c.tags.map((tag) => (
+                              <button
+                                key={tag}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setSelectedHashtag(tag);
+                                  if (setSelectedFilterFromService) {
+                                    setSelectedFilterFromService('');
+                                  }
+                                }}
+                                className="text-[10px] text-slate-400 bg-slate-950/60 hover:text-amber-300 hover:bg-slate-950 px-2 py-0.5 rounded font-mono transition"
+                              >
+                                {tag}
+                              </button>
+                            ))}
+                          </div>
+
+                          {isAdmin && (
                             <button
-                              key={tag}
                               onClick={(e) => {
                                 e.stopPropagation();
-                                setSelectedHashtag(tag);
-                                if (setSelectedFilterFromService) {
-                                  setSelectedFilterFromService('');
-                                }
+                                handleDeleteCase(c.id, c.title);
                               }}
-                              className="text-[10px] text-slate-400 bg-slate-950/60 hover:text-amber-300 hover:bg-slate-950 px-2 py-0.5 rounded font-mono transition"
+                              className="text-[10px] text-red-400 bg-red-950/20 hover:bg-red-950/60 hover:text-red-300 border border-red-900/20 px-2 py-1 rounded transition flex items-center gap-1 cursor-pointer"
+                              title="사례 삭제"
                             >
-                              {tag}
+                              <Trash2 className="w-3 h-3" />
+                              <span>삭제</span>
                             </button>
-                          ))}
+                          )}
                         </div>
                       </div>
                     </div>
@@ -1874,20 +1908,31 @@ export default function CasesGrid({
                             동일 조건 현장 사진을 첨부하여 문의하시면 즉시 무료로 비대면 도면 분석 및 해법을 설계해 드립니다.
                           </p>
                         </div>
-                        <button
-                          onClick={() => {
-                            onQuoteClick({
-                              region: c.region,
-                              buildingType: c.buildingType,
-                              inquiryType: c.workType === '누수보수' ? '지붕 누수' : c.workType === '물받이' ? '빗물받이 문제' : '기타',
-                              symptoms: `[${c.title}] 사례 블로그 글을 상세히 확인하고 문의드립니다.\n유사한 시공 사양과 견적으로 분석 부탁드립니다.`
-                            });
-                          }}
-                          className="flex items-center justify-center space-x-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow-md whitespace-nowrap"
-                        >
-                          <span>동일조건 간편 상담</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
+                        <div className="flex gap-2 shrink-0">
+                          {isAdmin && (
+                            <button
+                              onClick={() => handleDeleteCase(c.id, c.title)}
+                              className="flex items-center justify-center space-x-1.5 bg-red-950/40 hover:bg-red-900/60 text-red-400 border border-red-900/30 px-4 py-2.5 rounded-xl text-xs font-bold transition"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                              <span>사례 삭제</span>
+                            </button>
+                          )}
+                          <button
+                            onClick={() => {
+                              onQuoteClick({
+                                region: c.region,
+                                buildingType: c.buildingType,
+                                inquiryType: c.workType === '누수보수' ? '지붕 누수' : c.workType === '물받이' ? '빗물받이 문제' : '기타',
+                                symptoms: `[${c.title}] 사례 블로그 글을 상세히 확인하고 문의드립니다.\n유사한 시공 사양과 견적으로 분석 부탁드립니다.`
+                              });
+                            }}
+                            className="flex items-center justify-center space-x-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow-md whitespace-nowrap"
+                          >
+                            <span>동일조건 간편 상담</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </motion.article>

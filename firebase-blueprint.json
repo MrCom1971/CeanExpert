@@ -58,6 +58,21 @@
         "createdAt": { "type": "string" }
       },
       "required": ["title", "category", "summary", "content", "createdAt"]
+    },
+    "GalleryItem": {
+      "title": "Gallery Item",
+      "description": "User uploaded album images showcasing construction portfolio sites",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "authorName": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["title", "category", "description", "imageUrl", "createdAt"]
     }
   },
   "firestore": {
@@ -72,6 +87,10 @@
     "/articles/{articleId}": {
       "schema": "Article",
       "description": "Research blog posts and articles"
+    },
+    "/gallery/{galleryId}": {
+      "schema": "GalleryItem",
+      "description": "Album photos from construction sites"
     }
   }
 }
