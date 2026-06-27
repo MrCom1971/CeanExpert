@@ -1,0 +1,99 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    
+    function incoming() {
+      return request.resource.data;
+    }
+    
+    function existing() {
+      return resource.data;
+    }
+    
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (request.auth.token.email == 'mr.com1971@gmail.com');
+    }
+
+    // Inquiry entity validation helper
+    function isValidInquiry(data) {
+      return data.userId is string 
+        && data.userName is string && data.userName.size() <= 100
+        && data.userPhone is string && data.userPhone.size() <= 50
+        && data.region is string && data.region.size() <= 50
+        && data.buildingType is string && data.buildingType.size() <= 100
+        && data.inquiryType is string && data.inquiryType.size() <= 100
+        && data.symptoms is string && data.symptoms.size() <= 2000
+        && data.consent is bool
+        && data.status is string && (data.status == 'submitted' || data.status == 'reviewing' || data.status == 'completed')
+        && (data.photoUrls is list || !('photoUrls' in data));
+    }
+
+    // Case entity validation helper
+    function isValidCase(data) {
+      return data.title is string && data.title.size() <= 200
+        && data.region is string && data.region.size() <= 50
+        && data.buildingType is string && data.buildingType.size() <= 100
+        && data.workType is string && data.workType.size() <= 100
+        && data.status is string && data.status.size() <= 100
+        && data.description is string && data.description.size() <= 50000
+        && data.tags is list
+        && data.imageUrl is string && data.imageUrl.size() <= 3000000
+        && (data.blocks is list || !('blocks' in data))
+        && (data.authorId is string || !('authorId' in data))
+        && (data.authorName is string || !('authorName' in data));
+    }
+
+    // Article entity validation helper
+    function isValidArticle(data) {
+      return data.title is string && data.title.size() <= 200
+        && data.category is string && data.category.size() <= 100
+        && data.summary is string && data.summary.size() <= 1000
+        && data.content is string && data.content.size() <= 10000;
+    }
+
+    match /inquiries/{inquiryId} {
+      allow create: if isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && incoming().createdAt == request.time
+        && (
+          (isSignedIn() && incoming().userId == request.auth.uid) ||
+          (!isSignedIn() && incoming().userId == 'guest_anonymous')
+        );
+
+      allow read: if isSignedIn() 
+        && (resource.data.userId == request.auth.uid || isAdmin());
+
+      allow update: if isSignedIn()
+        && (
+          (resource.data.userId == request.auth.uid && incoming().userId == request.auth.uid && isValidInquiry(incoming()) && incoming().createdAt == existing().createdAt && incoming().diff(existing()).affectedKeys().hasOnly(['userName', 'userPhone', 'region', 'location', 'buildingType', 'width', 'length', 'height', 'hasLadder', 'roofAccessible', 'inquiryType', 'symptoms', 'photoUrls', 'visitPreferred', 'consent']))
+          || isAdmin()
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    match /cases/{caseId} {
+      allow read: if true;
+      allow create: if isValidId(caseId) && isValidCase(incoming());
+      allow update, delete: if isAdmin() && isValidId(caseId) && (request.method == 'delete' || isValidCase(incoming()));
+    }
+
+    match /articles/{articleId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin() && isValidId(articleId) && (request.method == 'delete' || isValidArticle(incoming()));
+    }
+  }
+}

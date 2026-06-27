@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "User consultation and quotation requests for factory and warehouse roofs and exteriors",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userPhone": { "type": "string" },
+        "region": { "type": "string" },
+        "location": { "type": "string" },
+        "buildingType": { "type": "string" },
+        "width": { "type": "number" },
+        "length": { "type": "number" },
+        "height": { "type": "number" },
+        "hasLadder": { "type": "string" },
+        "roofAccessible": { "type": "string" },
+        "inquiryType": { "type": "string" },
+        "symptoms": { "type": "string" },
+        "photoUrls": { "type": "array" },
+        "visitPreferred": { "type": "string" },
+        "consent": { "type": "boolean" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "userName", "userPhone", "region", "buildingType", "inquiryType", "symptoms", "consent", "status", "createdAt"]
+    },
+    "Case": {
+      "title": "Construction Case",
+      "description": "Details of completed construction and maintenance projects",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "region": { "type": "string" },
+        "buildingType": { "type": "string" },
+        "workType": { "type": "string" },
+        "status": { "type": "string" },
+        "description": { "type": "string" },
+        "tags": { "type": "array" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["title", "region", "buildingType", "workType", "status", "description", "tags", "imageUrl", "createdAt"]
+    },
+    "Article": {
+      "title": "Research Article",
+      "description": "Informative posts regarding roof leakage, maintenance, materials, and guides",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "summary": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["title", "category", "summary", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": "Inquiry",
+      "description": "User consultation and quote inquiry collection"
+    },
+    "/cases/{caseId}": {
+      "schema": "Case",
+      "description": "Portfolios of completed projects"
+    },
+    "/articles/{articleId}": {
+      "schema": "Article",
+      "description": "Research blog posts and articles"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "빌드월드 지붕외장연구소",
+  "description": "공장·창고 지붕누수, 빗물받이, 드레인, 외벽판넬, 지붕강판 덧방, 판넬 보수공사, 외벽 리모델링 전문 연구소 및 시공 상담 플랫폼",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
