@@ -21,10 +21,9 @@ export default function Header({ activeTab, setActiveTab, setSelectedServiceFilt
     { id: 'home', label: '홈' },
     { id: 'intro', label: '연구소 소개' },
     { id: 'services', label: '서비스 안내', hasSub: true },
-    { id: 'remodeling', label: '외장 리모델링' },
     { id: 'cases', label: '시공사례' },
     { id: 'gallery', label: '갤러리' },
-    { id: 'inquiry', label: '상담·견적문의' },
+    { id: 'inquiry', label: '제품소개' },
   ];
 
   const serviceSubItems = [

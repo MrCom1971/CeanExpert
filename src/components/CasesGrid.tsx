@@ -1612,135 +1612,8 @@ export default function CasesGrid({
           )}
         </AnimatePresence>
 
-        {/* Detailed filters row - (Only shown if NOT in limited dashboard preview) */}
-        {!limit && (
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 mb-8 shadow-md">
-            <h3 className="text-xs text-amber-400 font-mono tracking-widest font-bold mb-4 flex items-center gap-1.5 uppercase">
-              <Filter className="w-3.5 h-3.5" /> 시공 사례 상세 다중 필터링
-            </h3>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-              {/* Work Type Filter */}
-              <div>
-                <label className="block text-[11px] text-slate-400 mb-1">공사 유형</label>
-                <select
-                  value={selectedWorkType}
-                  onChange={(e) => setSelectedWorkType(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs text-white focus:border-amber-500 outline-none"
-                >
-                  <option value="all">전체 공사유형 ({cases.length})</option>
-                  {workTypes.map(w => (
-                    <option key={w} value={w}>{w}</option>
-                  ))}
-                </select>
-              </div>
+        {/* Detailed filters row - (Moved to bottom) */}
 
-              {/* Building Type Filter */}
-              <div>
-                <label className="block text-[11px] text-slate-400 mb-1">건물 유형</label>
-                <select
-                  value={selectedBuildingType}
-                  onChange={(e) => setSelectedBuildingType(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs text-white focus:border-amber-500 outline-none"
-                >
-                  <option value="all">전체 건물유형 ({cases.length})</option>
-                  {buildingTypes.map(b => (
-                    <option key={b} value={b}>{b}</option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Region Filter */}
-              <div>
-                <label className="block text-[11px] text-slate-400 mb-1">지역권</label>
-                <select
-                  value={selectedRegion}
-                  onChange={(e) => setSelectedRegion(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs text-white focus:border-amber-500 outline-none"
-                >
-                  <option value="all">전체 지역권 ({cases.length})</option>
-                  {regions.map(r => (
-                    <option key={r} value={r}>{r}</option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Status Filter */}
-              <div>
-                <label className="block text-[11px] text-slate-400 mb-1">현장 상태 (원인)</label>
-                <select
-                  value={selectedStatus}
-                  onChange={(e) => setSelectedStatus(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs text-white focus:border-amber-500 outline-none"
-                >
-                  <option value="all">전체 상태/결함 ({cases.length})</option>
-                  {statuses.map(s => (
-                    <option key={s} value={s}>{s}</option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            {/* Keyword Search and Sorting Row */}
-            <div className="flex flex-col sm:flex-row gap-4 items-center">
-              <div className="relative w-full sm:flex-1">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
-                <input
-                  type="text"
-                  placeholder="공사 내용, 건물명 또는 상세 태그 검색..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-10 pr-4 py-2.5 text-xs text-white outline-none focus:border-amber-500"
-                />
-              </div>
-              
-              <div className="w-full sm:w-48 flex-shrink-0">
-                <select
-                  value={sortType}
-                  onChange={(e) => setSortType(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs text-white focus:border-amber-500 outline-none cursor-pointer font-semibold"
-                >
-                  <option value="latest">최신 등록순</option>
-                  <option value="oldest">과거 등록순</option>
-                  <option value="titleAsc">제목 가나다순</option>
-                  <option value="titleDesc">제목 역순</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Hot Hashtags */}
-            <div className="mt-4 border-t border-slate-800/80 pt-4">
-              <span className="text-[10px] text-slate-400 font-semibold block mb-2 uppercase font-mono tracking-wider flex items-center gap-1">
-                <Tag className="w-3 h-3 text-amber-500" /> 해시태그 즉시 검색 필터
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                <button
-                  onClick={() => setSelectedHashtag('all')}
-                  className={`px-2 py-1 rounded text-[11px] border font-mono transition-colors ${
-                    selectedHashtag === 'all'
-                      ? 'bg-amber-400 text-slate-950 border-amber-400 font-bold'
-                      : 'bg-slate-950 hover:bg-slate-800 text-slate-300 border-slate-800'
-                  }`}
-                >
-                  #전체태그
-                </button>
-                {allHashtags.map(tag => (
-                  <button
-                    key={tag}
-                    onClick={() => setSelectedHashtag(tag)}
-                    className={`px-2 py-1 rounded text-[11px] border font-mono transition-colors ${
-                      selectedHashtag === tag
-                        ? 'bg-amber-400 text-slate-950 border-amber-400 font-bold'
-                        : 'bg-slate-950 hover:bg-slate-800 text-slate-300 border-slate-800'
-                    }`}
-                  >
-                    {tag}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
 
         {/* Loading Spinner */}
         {loading ? (
@@ -1953,6 +1826,136 @@ export default function CasesGrid({
               </div>
             )}
           </>
+        )}
+
+        {/* Detailed filters row - (Placed at the bottom of the content) */}
+        {!limit && (
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 mt-12 mb-4 shadow-md">
+            <h3 className="text-xs text-amber-400 font-mono tracking-widest font-bold mb-4 flex items-center gap-1.5 uppercase">
+              <Filter className="w-3.5 h-3.5" /> 시공 사례 상세 다중 필터링
+            </h3>
+            
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+              {/* Work Type Filter */}
+              <div>
+                <label className="block text-[11px] text-slate-400 mb-1">공사 유형</label>
+                <select
+                  value={selectedWorkType}
+                  onChange={(e) => setSelectedWorkType(e.target.value)}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs text-white focus:border-amber-500 outline-none"
+                >
+                  <option value="all">전체 공사유형 ({cases.length})</option>
+                  {workTypes.map(w => (
+                    <option key={w} value={w}>{w}</option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Building Type Filter */}
+              <div>
+                <label className="block text-[11px] text-slate-400 mb-1">건물 유형</label>
+                <select
+                  value={selectedBuildingType}
+                  onChange={(e) => setSelectedBuildingType(e.target.value)}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs text-white focus:border-amber-500 outline-none"
+                >
+                  <option value="all">전체 건물유형 ({cases.length})</option>
+                  {buildingTypes.map(b => (
+                    <option key={b} value={b}>{b}</option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Region Filter */}
+              <div>
+                <label className="block text-[11px] text-slate-400 mb-1">지역권</label>
+                <select
+                  value={selectedRegion}
+                  onChange={(e) => setSelectedRegion(e.target.value)}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs text-white focus:border-amber-500 outline-none"
+                >
+                  <option value="all">전체 지역권 ({cases.length})</option>
+                  {regions.map(r => (
+                    <option key={r} value={r}>{r}</option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Status Filter */}
+              <div>
+                <label className="block text-[11px] text-slate-400 mb-1">현장 상태 (원인)</label>
+                <select
+                  value={selectedStatus}
+                  onChange={(e) => setSelectedStatus(e.target.value)}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs text-white focus:border-amber-500 outline-none"
+                >
+                  <option value="all">전체 상태/결함 ({cases.length})</option>
+                  {statuses.map(s => (
+                    <option key={s} value={s}>{s}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* Keyword Search and Sorting Row */}
+            <div className="flex flex-col sm:flex-row gap-4 items-center">
+              <div className="relative w-full sm:flex-1">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+                <input
+                  type="text"
+                  placeholder="공사 내용, 건물명 또는 상세 태그 검색..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-10 pr-4 py-2.5 text-xs text-white outline-none focus:border-amber-500"
+                />
+              </div>
+              
+              <div className="w-full sm:w-48 flex-shrink-0">
+                <select
+                  value={sortType}
+                  onChange={(e) => setSortType(e.target.value)}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs text-white focus:border-amber-500 outline-none cursor-pointer font-semibold"
+                >
+                  <option value="latest">최신 등록순</option>
+                  <option value="oldest">과거 등록순</option>
+                  <option value="titleAsc">제목 가나다순</option>
+                  <option value="titleDesc">제목 역순</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Hot Hashtags */}
+            <div className="mt-4 border-t border-slate-800/80 pt-4">
+              <span className="text-[10px] text-slate-400 font-semibold block mb-2 uppercase font-mono tracking-wider flex items-center gap-1">
+                <Tag className="w-3 h-3 text-amber-500" /> 해시태그 즉시 검색 필터
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  onClick={() => setSelectedHashtag('all')}
+                  className={`px-2 py-1 rounded text-[11px] border font-mono transition-colors ${
+                    selectedHashtag === 'all'
+                      ? 'bg-amber-400 text-slate-950 border-amber-400 font-bold'
+                      : 'bg-slate-950 hover:bg-slate-800 text-slate-300 border-slate-800'
+                  }`}
+                >
+                  #전체태그
+                </button>
+                {allHashtags.map(tag => (
+                  <button
+                    key={tag}
+                    onClick={() => setSelectedHashtag(tag)}
+                    className={`px-2 py-1 rounded text-[11px] border font-mono transition-colors ${
+                      selectedHashtag === tag
+                        ? 'bg-amber-400 text-slate-950 border-amber-400 font-bold'
+                        : 'bg-slate-950 hover:bg-slate-800 text-slate-300 border-slate-800'
+                    }`}
+                  >
+                    {tag}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
         )}
 
         {/* Case detail dialog / modal */}

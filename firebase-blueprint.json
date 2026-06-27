@@ -73,6 +73,23 @@
         "createdAt": { "type": "string" }
       },
       "required": ["title", "category", "description", "imageUrl", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Premium roofing, cladding, and waterproofing products and accessories",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "desc": { "type": "string" },
+        "features": { "type": "array" },
+        "spec": { "type": "string" },
+        "iconName": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["title", "category", "desc", "features", "spec", "createdAt"]
     }
   },
   "firestore": {
@@ -91,6 +108,10 @@
     "/gallery/{galleryId}": {
       "schema": "GalleryItem",
       "description": "Album photos from construction sites"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Registered construction products"
     }
   }
 }

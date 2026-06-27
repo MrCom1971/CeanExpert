@@ -73,6 +73,17 @@ service cloud.firestore {
         && (data.authorName is string || !('authorName' in data));
     }
 
+    // Product entity validation helper
+    function isValidProduct(data) {
+      return data.title is string && data.title.size() <= 200
+        && data.category is string && data.category.size() <= 100
+        && data.desc is string && data.desc.size() <= 50000
+        && data.features is list
+        && data.spec is string && data.spec.size() <= 1000
+        && (data.iconName is string || !('iconName' in data))
+        && (data.imageUrl is string || !('imageUrl' in data));
+    }
+
     match /inquiries/{inquiryId} {
       allow create: if isValidId(inquiryId)
         && isValidInquiry(incoming())
@@ -109,6 +120,12 @@ service cloud.firestore {
       allow read: if true;
       allow create: if isValidId(galleryId) && isValidGalleryItem(incoming()) && (incoming().createdAt == request.time || incoming().createdAt is string);
       allow update, delete: if isAdmin();
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow create: if isValidId(productId) && isValidProduct(incoming());
+      allow update, delete: if isAdmin() && isValidId(productId) && (request.method == 'delete' || isValidProduct(incoming()));
     }
   }
 }

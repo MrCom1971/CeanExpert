@@ -12,6 +12,7 @@ import Gallery from './components/Gallery';
 import ExteriorRemodeling from './components/ExteriorRemodeling';
 import Introduction from './components/Introduction';
 import ServicesIntro from './components/ServicesIntro';
+import ProductIntroduction from './components/ProductIntroduction';
 import Footer from './components/Footer';
 import { INITIAL_ARTICLES, INITIAL_CASES } from './data/mockData';
 import { db, auth, googleProvider } from './firebase';
@@ -233,14 +234,8 @@ export default function App() {
               />
 
               {/* 4. Representative construction cases preview (Moved right under HeroSlider) */}
-              <section className="bg-[#0B1528] py-20 border-b border-slate-900">
+              <section className="bg-[#0B1528] py-12 border-b border-slate-900">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                  <div className="text-center mb-12">
-                    <span className="text-xs bg-blue-500/10 text-blue-400 px-3 py-1 rounded-full font-mono">PORTFOLIO SHORTLIST</span>
-                    <h3 className="text-2xl sm:text-3xl font-extrabold text-white mt-4 tracking-tight">최신 시공 및 점검사례</h3>
-                    <p className="text-slate-400 text-sm mt-1 font-light">전국 주요 산업단지에서 수행한 빌드월드 지붕외장의 실제 해결 사례를 미리 확인하세요.</p>
-                  </div>
-
                   <CasesGrid
                     onQuoteClick={handlePrefillAndRedirect}
                     limit={3}
@@ -250,7 +245,7 @@ export default function App() {
                   <div className="text-center mt-12">
                     <button
                       onClick={() => setActiveTab('cases')}
-                      className="inline-flex items-center space-x-2 bg-slate-900 hover:bg-slate-800 text-white border border-slate-800 hover:border-slate-700 px-6 py-3.5 rounded-xl text-xs font-semibold transition shadow-md"
+                      className="inline-flex items-center space-x-2 bg-slate-900 hover:bg-slate-800 text-white border border-slate-800 hover:border-slate-700 px-6 py-3.5 rounded-xl text-xs font-semibold transition shadow-md cursor-pointer"
                     >
                       <span>시공사례 및 점검포트폴리오 전체보기</span>
                       <ChevronRight className="w-4 h-4 text-amber-400" />
@@ -258,6 +253,8 @@ export default function App() {
                   </div>
                 </div>
               </section>
+
+
 
               {/* 2. Fast service menu */}
               <QuickService
@@ -389,35 +386,50 @@ export default function App() {
                 </div>
               </section>
 
-              {/* 9. 상담·견적문의 유도 배너 */}
-              <section className="bg-gradient-to-r from-blue-900/40 via-[#0A1222] to-indigo-900/20 py-20 border-b border-slate-950 text-center">
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-                  <span className="text-xs text-amber-400 bg-amber-400/10 border border-amber-400/20 px-3.5 py-1 rounded-full font-mono font-semibold animate-pulse">
-                    FREE CONSULTATION WINDOW OPEN
-                  </span>
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight tracking-tight">
-                    공장·창고 지붕외장 문제, 정확한 진단에서 시작합니다. <br />
-                    지금 기술 현장 사진을 보내주시면 즉시 검토해 드립니다.
-                  </h3>
-                  <p className="text-sm text-slate-400 font-light leading-relaxed max-w-2xl mx-auto">
-                    드론 위성 분석 검사 및 1차 비대면 도면 판독을 무료로 지원합니다. 건물의 개략적인 스케일만 알려주셔도 가용한 마감 공법을 선제 수립해 드립니다.
-                  </p>
-                  
-                  <div className="pt-4 flex flex-col xs:flex-row gap-4 justify-center">
-                    <button
-                      onClick={() => setIsInquiryCreateModalOpen(true)}
-                      className="flex items-center justify-center space-x-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-7 py-4 rounded-xl shadow-lg transition cursor-pointer"
-                    >
-                      <UserCheck className="w-4.5 h-4.5" />
-                      <span>현장 사진으로 1차 상담하기</span>
-                    </button>
+              {/* 9. 상담·전화 연결 유도 배너 */}
+              <section className="bg-gradient-to-b from-[#0A1222] via-[#0C1528] to-[#0A1222] py-24 border-b border-slate-950 text-center relative overflow-hidden">
+                {/* Background ambient light */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
+                
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 relative z-10">
+                  <div className="space-y-4">
+                    <span className="text-sm text-amber-400 bg-amber-400/10 border border-amber-400/20 px-4 py-1.5 rounded-full font-mono font-bold tracking-widest uppercase inline-block">
+                      DIRECT ENGINEER CALL LINE
+                    </span>
+                    <h3 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight tracking-tight">
+                      공장·창고 지붕외장 문제, <br />
+                      정밀 공학 진단과 직통 전화로 시원하게 해결하세요.
+                    </h3>
+                    <p className="text-base sm:text-lg text-slate-400 font-light leading-relaxed max-w-3xl mx-auto font-sans">
+                      드론 위성 정밀 분석 및 1차 비대면 도면 판독을 무료로 즉시 지원합니다. <br className="hidden sm:inline" />
+                      골치 아픈 지붕 누수, 선홈통 물받이 처짐 문제 등 기술 사양을 전담 소장과 바로 상의하십시오.
+                    </p>
+                  </div>
+
+                  {/* Redesigned Large Phone Line Container (50% size increase & beautifully balanced) */}
+                  <div className="bg-slate-900/60 border border-slate-800/80 rounded-3xl p-8 sm:p-10 max-w-2xl mx-auto space-y-6 shadow-2xl">
+                    <div className="space-y-2">
+                      <span className="text-base sm:text-lg text-slate-300 font-semibold block">
+                        기다림 없는 실시간 직통 엔지니어 연결
+                      </span>
+                      <p className="text-xs sm:text-sm text-slate-400 font-light">
+                        모바일에서 아래 번호를 터치하시면 대표 엔지니어와 즉시 연결됩니다.
+                      </p>
+                    </div>
+
                     <a
                       href="tel:070-5222-7774"
-                      className="flex items-center justify-center space-x-2 bg-slate-900 hover:bg-slate-800 text-white border border-slate-800 px-7 py-4 rounded-xl transition"
+                      className="inline-flex items-center justify-center gap-4 bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black px-8 py-5 sm:px-10 sm:py-6 rounded-2xl shadow-xl shadow-amber-500/10 hover:shadow-amber-500/20 transition-all duration-300 border border-amber-300/30 text-2xl sm:text-3xl lg:text-4xl w-full"
                     >
-                      <Phone className="w-4.5 h-4.5 text-blue-400" />
-                      <span>직통 엔지니어 연결: 070-5222-7774</span>
+                      <Phone className="w-6 h-6 sm:w-8 sm:h-8 text-slate-950 animate-bounce" />
+                      <span>070-5222-7774</span>
                     </a>
+
+                    <div className="pt-2">
+                      <span className="text-[11px] sm:text-xs text-amber-500/80 font-medium bg-amber-500/5 px-3 py-1 rounded-full border border-amber-500/10">
+                        평일/주말 상시 기술 상담 및 긴급 누수 문의 접수 중
+                      </span>
+                    </div>
                   </div>
                 </div>
               </section>
@@ -457,7 +469,7 @@ export default function App() {
           )}
 
           {activeTab === 'inquiry' && (
-            <InquiryForm isAdmin={isAdmin} />
+            <ProductIntroduction isAdmin={isAdmin} />
           )}
         </AnimatePresence>
       </main>
